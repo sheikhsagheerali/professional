@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Print UAE | Printing, Advertising & Corporate Gifts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1E3A8A;
+    --orange: #C2410C;
+    --cream: #FAF9F6;
+    --dark: #111827;
+    --navy-light: #2d4fa3;
+    --orange-light: #e85512;
+    --grey: #6b7280;
+    --light-grey: #f3f4f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(17, 24, 39, 0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 2px solid var(--orange);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4vw; height: 72px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 42px; height: 42px;
+    background: var(--orange);
+    clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 100%, 20% 100%, 0 80%);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-icon svg { width: 22px; height: 22px; fill: white; }
+  .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+  .logo-text span:first-child {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.2rem;
+    color: white; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .logo-text span:last-child {
+    font-size: 0.65rem; color: var(--orange);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .nav-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.8);
+    text-decoration: none; font-size: 0.82rem;
+    font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute;
+    bottom: -4px; left: 0; right: 0;
+    height: 2px; background: var(--orange);
+    transform: scaleX(0); transition: transform 0.25s;
+  }
+  .nav-links a:hover { color: white; }
+  .nav-links a:hover::after { transform: scaleX(1); }
+  .nav-cta {
+    background: var(--orange); color: white !important;
+    padding: 8px 20px; font-size: 0.78rem !important;
+    letter-spacing: 0.1em; border: none;
+    transition: background 0.2s !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--orange-light) !important; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--dark);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+    padding-top: 72px;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 60% 80% at 70% 50%, rgba(30,58,138,0.35) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 20% 80%, rgba(194,65,12,0.2) 0%, transparent 60%);
+  }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 6vw 80px 8vw;
+    position: relative; z-index: 2;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(194,65,12,0.15);
+    border: 1px solid rgba(194,65,12,0.4);
+    color: #fb923c; padding: 6px 16px;
+    font-size: 0.72rem; letter-spacing: 0.14em;
+    text-transform: uppercase; margin-bottom: 28px;
+    width: fit-content;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--orange); border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 900; line-height: 1.08;
+    color: white; margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: normal; color: var(--orange);
+    position: relative;
+  }
+  .hero-title em::after {
+    content: '';
+    position: absolute; bottom: 4px; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(255,255,255,0.6);
+    font-weight: 300; line-height: 1.7;
+    max-width: 460px; margin-bottom: 40px;
+  }
+  .hero-btns { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange);
+    color: white; padding: 14px 32px;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border: 2px solid var(--orange);
+    transition: all 0.25s; display: inline-block;
+    clip-path: polygon(0 0, 95% 0, 100% 30%, 100% 100%, 5% 100%, 0 70%);
+  }
+  .btn-primary:hover {
+    background: transparent; color: var(--orange);
+  }
+  .btn-secondary {
+    background: transparent;
+    color: white; padding: 14px 32px;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    text-decoration: none; border: 2px solid rgba(255,255,255,0.3);
+    transition: all 0.25s; display: inline-block;
+  }
+  .btn-secondary:hover {
+    border-color: white;
+  }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .stat-item { display: flex; flex-direction: column; }
+  .stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2rem; font-weight: 700;
+    color: var(--orange); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem; color: rgba(255,255,255,0.5);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 60px 4vw;
+  }
+  .hero-visual {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    width: 100%;
+    max-width: 480px;
+    animation: floatUp 1s ease both;
+  }
+  @keyframes floatUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 28px 20px;
+    display: flex; flex-direction: column;
+    align-items: flex-start; gap: 10px;
+    transition: all 0.3s;
+    position: relative; overflow: hidden;
+  }
+  .hero-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--orange), transparent);
+  }
+  .hero-card:hover {
+    background: rgba(255,255,255,0.08);
+    transform: translateY(-4px);
+  }
+  .hero-card.tall { grid-row: span 2; }
+  .card-icon {
+    width: 40px; height: 40px;
+    background: rgba(194,65,12,0.15);
+    border: 1px solid rgba(194,65,12,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .card-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.85rem; font-weight: 700;
+    color: white; letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .card-desc {
+    font-size: 0.72rem; color: rgba(255,255,255,0.45);
+    line-height: 1.5;
+  }
+
+  /* ─── SECTION SHARED ─── */
+  section { padding: 100px 8vw; }
+  .section-tag {
+    display: inline-block;
+    font-size: 0.72rem; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--orange);
+    font-weight: 600; margin-bottom: 12px;
+    padding-left: 24px; position: relative;
+  }
+  .section-tag::before {
+    content: ''; position: absolute;
+    left: 0; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 2px; background: var(--orange);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 700; line-height: 1.15;
+    color: var(--dark); margin-bottom: 16px;
+  }
+  .section-title.light { color: white; }
+  .section-sub {
+    font-size: 1rem; color: var(--grey);
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 60px;
+  }
+  .section-sub.light { color: rgba(255,255,255,0.6); }
+
+  /* ─── SERVICES ─── */
+  #services { background: var(--cream); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2px;
+  }
+  .service-card {
+    background: white;
+    padding: 36px 28px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+    cursor: default;
+  }
+  .service-card::after {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--navy), var(--orange));
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(17,24,39,0.12); }
+  .service-card:hover::after { transform: scaleX(1); }
+  .service-icon-wrap {
+    width: 52px; height: 52px; margin-bottom: 20px;
+    background: rgba(30,58,138,0.08);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+  }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.05rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--navy); margin-bottom: 8px;
+  }
+  .service-desc {
+    font-size: 0.85rem; color: var(--grey);
+    line-height: 1.65;
+  }
+
+  /* ─── CATEGORIES ─── */
+  #categories { background: var(--navy); }
+  .categories-header {
+    display: flex; align-items: flex-end;
+    justify-content: space-between; flex-wrap: wrap; gap: 24px;
+    margin-bottom: 60px;
+  }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto;
+    gap: 20px;
+  }
+  .cat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 40px 32px;
+    position: relative; overflow: hidden;
+    transition: all 0.35s;
+  }
+  .cat-card.featured {
+    grid-column: span 2;
+    background: var(--orange);
+    border-color: var(--orange);
+  }
+  .cat-card::before {
+    content: ''; position: absolute;
+    top: -60px; right: -60px;
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    transition: all 0.4s;
+  }
+  .cat-card:hover::before { transform: scale(2.5); }
+  .cat-card:hover { transform: translateY(-4px); }
+  .cat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 3rem; font-weight: 700;
+    color: rgba(255,255,255,0.1);
+    line-height: 1; margin-bottom: 20px;
+  }
+  .cat-card.featured .cat-num { color: rgba(255,255,255,0.25); }
+  .cat-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.25rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: white; margin-bottom: 10px;
+  }
+  .cat-text { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+  .cat-card.featured .cat-text { color: rgba(255,255,255,0.75); }
+  .cat-tags {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 20px;
+  }
+  .cat-tag {
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 0.68rem; padding: 4px 10px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ─── WHY US ─── */
+  #why { background: white; }
+  .why-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+  }
+  .why-left {}
+  .why-list { margin-top: 40px; display: flex; flex-direction: column; gap: 28px; }
+  .why-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--light-grey);
+  }
+  .why-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .why-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 2.2rem; font-weight: 700;
+    color: var(--orange); line-height: 1;
+    flex-shrink: 0; width: 44px;
+  }
+  .why-content {}
+  .why-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--dark); margin-bottom: 6px;
+  }
+  .why-desc { font-size: 0.88rem; color: var(--grey); line-height: 1.65; }
+  .why-right {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .cert-card {
+    background: var(--cream);
+    padding: 32px 24px;
+    border-left: 4px solid var(--navy);
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .cert-card:nth-child(2) { border-left-color: var(--orange); margin-top: 30px; }
+  .cert-card:nth-child(3) { border-left-color: var(--orange); }
+  .cert-card:nth-child(4) { border-left-color: var(--navy); margin-top: -30px; }
+  .cert-icon { font-size: 2rem; }
+  .cert-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    text-transform: uppercase; color: var(--dark);
+    letter-spacing: 0.05em;
+  }
+  .cert-sub { font-size: 0.78rem; color: var(--grey); line-height: 1.5; }
+
+  /* ─── PRODUCTS ─── */
+  #products { background: var(--dark); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px; margin-top: 0;
+  }
+  .product-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    padding: 28px 22px;
+    transition: all 0.3s; position: relative;
+  }
+  .product-card:hover {
+    background: rgba(30,58,138,0.25);
+    border-color: var(--navy);
+    transform: translateY(-4px);
+  }
+  .product-emoji { font-size: 2rem; margin-bottom: 14px; display: block; }
+  .product-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em;
+    color: white; margin-bottom: 6px;
+  }
+  .product-note { font-size: 0.78rem; color: rgba(255,255,255,0.4); line-height: 1.5; }
+  .product-arrow {
+    position: absolute; bottom: 20px; right: 20px;
+    color: rgba(255,255,255,0.2); font-size: 1.2rem;
+    transition: all 0.3s;
+  }
+  .product-card:hover .product-arrow { color: var(--orange); transform: translate(4px,-4px); }
+
+  /* ─── PROCESS ─── */
+  #process { background: var(--cream); }
+  .process-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; margin-top: 60px;
+    position: relative;
+  }
+  .process-steps::before {
+    content: ''; position: absolute;
+    top: 32px; left: calc(12.5%); right: calc(12.5%);
+    height: 2px;
+    background: linear-gradient(90deg, var(--navy), var(--orange));
+    z-index: 0;
+  }
+  .step {
+    display: flex; flex-direction: column;
+    align-items: center; text-align: center;
+    padding: 0 16px; position: relative; z-index: 1;
+  }
+  .step-circle {
+    width: 64px; height: 64px;
+    background: white;
+    border: 3px solid var(--navy);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 24px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 1.3rem; font-weight: 700;
+    color: var(--navy);
+    transition: all 0.3s;
+  }
+  .step:hover .step-circle {
+    background: var(--navy); color: white;
+    transform: scale(1.1);
+  }
+  .step:nth-child(4) .step-circle { border-color: var(--orange); color: var(--orange); }
+  .step:nth-child(4):hover .step-circle { background: var(--orange); color: white; }
+  .step-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.07em;
+    color: var(--dark); margin-bottom: 8px;
+  }
+  .step-desc { font-size: 0.8rem; color: var(--grey); line-height: 1.6; }
+
+  /* ─── CTA BANNER ─── */
+  .cta-banner {
+    background: var(--navy);
+    padding: 80px 8vw;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 40px;
+    position: relative; overflow: hidden;
+  }
+  .cta-banner::before {
+    content: ''; position: absolute;
+    right: -80px; top: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: rgba(194,65,12,0.15);
+  }
+  .cta-banner::after {
+    content: ''; position: absolute;
+    left: 30%; bottom: -60px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .cta-text { position: relative; z-index: 1; }
+  .cta-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    color: white; font-weight: 700; margin-bottom: 12px;
+  }
+  .cta-text p { color: rgba(255,255,255,0.6); font-size: 1rem; max-width: 500px; }
+  .cta-actions { display: flex; gap: 16px; flex-wrap: wrap; position: relative; z-index: 1; }
+
+  /* ─── CONTACT ─── */
+  #contact { background: var(--dark); padding: 100px 8vw; }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px;
+  }
+  .contact-left {}
+  .contact-items { display: flex; flex-direction: column; gap: 32px; margin-top: 40px; }
+  .contact-item { display: flex; gap: 20px; align-items: flex-start; }
+  .contact-icon-box {
+    width: 52px; height: 52px; flex-shrink: 0;
+    background: rgba(194,65,12,0.15);
+    border: 1px solid rgba(194,65,12,0.3);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.3rem;
+  }
+  .contact-detail {}
+  .contact-label {
+    font-size: 0.7rem; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--orange);
+    font-weight: 600; margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 1rem; color: white; font-weight: 400;
+    text-decoration: none; display: block;
+    transition: color 0.2s;
+  }
+  .contact-value:hover { color: var(--orange); }
+  .contact-note { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: 2px; }
+  .contact-right {}
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label {
+    font-size: 0.72rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    color: white; padding: 12px 16px;
+    font-size: 0.88rem; font-family: 'Barlow', sans-serif;
+    outline: none; transition: border-color 0.2s;
+    resize: none;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.25); }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--orange); }
+  .form-group select option { background: var(--dark); }
+  .form-submit {
+    background: var(--orange); color: white;
+    padding: 14px 32px; border: none;
+    font-size: 0.85rem; font-weight: 600;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    cursor: pointer; font-family: 'Barlow', sans-serif;
+    transition: background 0.2s; align-self: flex-start;
+  }
+  .form-submit:hover { background: var(--orange-light); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0a0f1a;
+    padding: 60px 8vw 32px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 48px; margin-bottom: 48px;
+  }
+  .footer-brand {}
+  .footer-logo {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 16px;
+  }
+  .footer-logo-icon {
+    width: 36px; height: 36px;
+    background: var(--orange);
+    clip-path: polygon(0 0, 80% 0, 100% 20%, 100% 100%, 20% 100%, 0 80%);
+    flex-shrink: 0;
+  }
+  .footer-logo-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 1.1rem;
+    color: white; letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .footer-about { font-size: 0.82rem; color: rgba(255,255,255,0.4); line-height: 1.7; max-width: 280px; }
+  .footer-col-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.82rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: white; margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-links { display: flex; flex-direction: column; gap: 10px; }
+  .footer-links a {
+    font-size: 0.82rem; color: rgba(255,255,255,0.45);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--orange); }
+  .footer-bottom {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.3); }
+  .footer-uae {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; color: rgba(255,255,255,0.3);
+  }
+
+  /* ─── SCROLL REVEAL ─── */
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    .process-steps { grid-template-columns: repeat(2,1fr); }
+    .process-steps::before { display: none; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cat-grid { grid-template-columns: 1fr 1fr; }
+    .cat-card.featured { grid-column: span 1; }
+  }
+  @media (max-width: 768px) {
+    nav { padding: 0 5vw; }
+    .nav-links { display: none; }
+    section { padding: 70px 5vw; }
+    .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+    .form-row { grid-template-columns: 1fr; }
+    .cta-banner { grid-template-columns: 1fr; }
+    .cat-grid { grid-template-columns: 1fr; }
+    .hero-left { padding: 60px 5vw 60px 5vw; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+    .why-right { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16v3H4zm0 5h16v3H4zm0 5h10v3H4z"/></svg>
+    </div>
+    <div class="logo-text">
+      <span>Pro Print UAE</span>
+      <span>Abu Dhabi · Est. 2008</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact" class="nav-cta">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-left">
+    <div class="hero-badge">Abu Dhabi's Premier Print House</div>
+    <h1 class="hero-title">
+      Crafting Brands<br>That <em>Stand Out</em><br>in the UAE
+    </h1>
+    <p class="hero-sub">From precision laser cutting and large-format printing to luxury corporate gifts and bold signage — we bring your brand vision to life with unmatched quality.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Request a Quote</a>
+      <a href="#services" class="btn-secondary">Explore Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <span class="stat-num">15+</span>
+        <span class="stat-label">Years Experience</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">2000+</span>
+        <span class="stat-label">Projects Delivered</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Corporate Clients</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-card tall">
+        <div class="card-icon">🏗️</div>
+        <span class="card-title">3D Signboards</span>
+        <p class="card-desc">Illuminated 3D lettering and architectural signage that commands attention day and night.</p>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">🖨️</div>
+        <span class="card-title">Large Format</span>
+        <p class="card-desc">Billboard-grade printing with stunning color accuracy.</p>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">🎁</div>
+        <span class="card-title">Corporate Gifts</span>
+        <p class="card-desc">Premium branded gifts that leave lasting impressions.</p>
+      </div>
+      <div class="hero-card">
+        <div class="card-icon">✂️</div>
+        <span class="card-title">Laser Cutting</span>
+        <p class="card-desc">Micron-precise cuts on acrylic, wood & metal.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <span class="section-tag">What We Do</span>
+    <h2 class="section-title">Comprehensive Print & <br>Advertising Solutions</h2>
+    <p class="section-sub">A full-spectrum production house serving businesses across the UAE with precision, speed and creative excellence.</p>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-card">
+      <div class="service-icon-wrap">🖨️</div>
+      <div class="service-name">Commercial Printing</div>
+      <p class="service-desc">Business cards, brochures, flyers, catalogues, letterheads, and all corporate stationery printed with vivid, precise color.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap">📐</div>
+      <div class="service-name">Large Format Printing</div>
+      <p class="service-desc">Banners, building wraps, exhibition displays, vehicle wraps, backlit graphics, and outdoor advertising at any scale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap">✂️</div>
+      <div class="service-name">Laser Cutting & Engraving</div>
+      <p class="service-desc">Precision cutting and engraving on acrylic, wood, leather, metal, and more for signage, awards, and décor.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap">🔀</div>
+      <div class="service-name">Router Cutting (CNC)</div>
+      <p class="service-desc">Computer-guided router for complex shapes in foam, PVC, aluminium composite panel, MDF, and solid materials.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap">🪧</div>
+      <div class="service-name">Signage & Displays</div>
+      <p class="service-desc">Indoor & outdoor signage solutions — illuminated signs, display stands, pylons, fascias, and exhibition systems.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon-wrap">🎁</div>
+      <div class="service-name">Corporate Gifts</div>
+      <p class="service-desc">Branded gift boxes, leather products, premium packaging, and customized items that reflect your company's prestige.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section id="categories">
+  <div class="categories-header reveal">
+    <div>
+      <span class="section-tag">Product Lines</span>
+      <h2 class="section-title light">Our Core Specializations</h2>
+    </div>
+    <p class="section-sub light" style="margin-bottom:0">Every category handled with dedicated expertise and premium materials.</p>
+  </div>
+  <div class="cat-grid reveal">
+    <div class="cat-card featured">
+      <div class="cat-num">01</div>
+      <div class="cat-name">Signage Systems</div>
+      <p class="cat-text">Complete signage solutions from wayfinding to monumental displays. Our team handles design, fabrication, and professional installation across the UAE.</p>
+      <div class="cat-tags">
+        <span class="cat-tag">Road Signs</span>
+        <span class="cat-tag">Safety Signs</span>
+        <span class="cat-tag">Directional Signs</span>
+        <span class="cat-tag">3D Signboards</span>
+        <span class="cat-tag">Illuminated Signs</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-num">02</div>
+      <div class="cat-name">Display Stands</div>
+      <p class="cat-text">Exhibition stands, rollup banners, pop-up displays, and modular systems for events and retail environments.</p>
+      <div class="cat-tags">
+        <span class="cat-tag">Rollup Banners</span>
+        <span class="cat-tag">Pop-up Displays</span>
+        <span class="cat-tag">Exhibition Stands</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-num">03</div>
+      <div class="cat-name">Gift Boxes & Packaging</div>
+      <p class="cat-text">Luxury acrylic boxes, leather-bound presentation boxes, and bespoke packaging that elevates your brand gifting.</p>
+      <div class="cat-tags">
+        <span class="cat-tag">Acrylic Boxes</span>
+        <span class="cat-tag">Leather Boxes</span>
+        <span class="cat-tag">Custom Packaging</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-num">04</div>
+      <div class="cat-name">Cutting & Fabrication</div>
+      <p class="cat-text">Advanced CNC router and laser cutting services for precise, complex shapes used in signage, interiors, and product manufacture.</p>
+      <div class="cat-tags">
+        <span class="cat-tag">Laser Cutting</span>
+        <span class="cat-tag">Router Cutting</span>
+        <span class="cat-tag">CNC Machining</span>
+      </div>
+    </div>
+    <div class="cat-card">
+      <div class="cat-num">05</div>
+      <div class="cat-name">Print Production</div>
+      <p class="cat-text">Commercial, digital, offset, and UV printing for everything from business cards to massive outdoor installations.</p>
+      <div class="cat-tags">
+        <span class="cat-tag">Offset Print</span>
+        <span class="cat-tag">Digital Print</span>
+        <span class="cat-tag">UV Printing</span>
+        <span class="cat-tag">Wide Format</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="reveal">
+    <span class="section-tag" style="color:#fb923c">Full Product Range</span>
+    <h2 class="section-title light">Everything Under One Roof</h2>
+    <p class="section-sub light">Hundreds of customizable products — all made in our Musaffah facility with UAE-quality standards.</p>
+  </div>
+  <div class="products-grid reveal">
+    <div class="product-card">
+      <span class="product-emoji">📦</span>
+      <div class="product-name">Acrylic Gift Boxes</div>
+      <p class="product-note">Crystal-clear or tinted acrylic boxes with laser-engraved logos for luxury gifting.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🧳</span>
+      <div class="product-name">Leather Boxes</div>
+      <p class="product-note">Premium leatherette presentation boxes for corporate awards and VIP gifts.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">✂️</span>
+      <div class="product-name">Laser Cutting</div>
+      <p class="product-note">Intricate cuts on acrylic, wood, leather, metal sheets with micron precision.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🔩</span>
+      <div class="product-name">Router Cutting</div>
+      <p class="product-note">CNC routing for foam letters, ACP, PVC, MDF and structural components.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🪧</span>
+      <div class="product-name">Display Stands</div>
+      <p class="product-note">Rollup banners, X-stands, L-stands, backdrop systems, and tensioned fabric frames.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🏙️</span>
+      <div class="product-name">3D Signboards</div>
+      <p class="product-note">Illuminated 3D letter signs, logo signs, built-up letters in metal and acrylic.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🚦</span>
+      <div class="product-name">Road Signs</div>
+      <p class="product-note">Reflective road and traffic signs to UAE/Gulf standards for municipalities and contractors.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">⚠️</span>
+      <div class="product-name">Safety Signs</div>
+      <p class="product-note">ISO-compliant safety, hazard, emergency evacuation, and prohibition signs.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🧭</span>
+      <div class="product-name">Directional Signs</div>
+      <p class="product-note">Wayfinding and directional signage systems for malls, hospitals, offices, and campuses.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🖼️</span>
+      <div class="product-name">Large Format Printing</div>
+      <p class="product-note">Billboards, building wraps, fleet graphics, event backdrops, and vinyl banners.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">📇</span>
+      <div class="product-name">Business Stationery</div>
+      <p class="product-note">Business cards, letterheads, envelopes, folders, and branded stationery sets.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🏆</span>
+      <div class="product-name">Awards & Trophies</div>
+      <p class="product-note">Custom acrylic, crystal, and metal awards with laser-engraved personalization.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">👕</span>
+      <div class="product-name">Promotional Items</div>
+      <p class="product-note">Branded pens, mugs, USBs, notebooks, power banks, and conference giveaways.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🖨️</span>
+      <div class="product-name">Offset & Digital Print</div>
+      <p class="product-note">Brochures, catalogues, magazines, flyers, and packaging with Pantone-matched color.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🚗</span>
+      <div class="product-name">Vehicle Wrapping</div>
+      <p class="product-note">Full and partial vehicle wraps for brand visibility across the Emirates.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+    <div class="product-card">
+      <span class="product-emoji">🌟</span>
+      <div class="product-name">UV & Foil Printing</div>
+      <p class="product-note">Spot UV coating, gold/silver foiling, embossing for high-end packaging and cards.</p>
+      <span class="product-arrow">↗</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-left reveal">
+      <span class="section-tag">Why Choose Us</span>
+      <h2 class="section-title">The Pro Print<br>Difference</h2>
+      <div class="why-list">
+        <div class="why-item">
+          <div class="why-num">01</div>
+          <div class="why-content">
+            <div class="why-title">In-House Production Facility</div>
+            <p class="why-desc">Our Musaffah M17 facility houses state-of-the-art printers, laser cutters, CNC routers, and finishing equipment — all under one roof for faster turnaround.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">02</div>
+          <div class="why-content">
+            <div class="why-title">Fast Turnaround Times</div>
+            <p class="why-desc">We understand UAE business deadlines. Rush jobs, same-day prints, and weekend delivery are all part of our commitment to your schedule.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">03</div>
+          <div class="why-content">
+            <div class="why-title">Competitive Pricing</div>
+            <p class="why-desc">Direct factory pricing with no middlemen. We offer bulk discounts and long-term client packages that make professional print accessible at every budget.</p>
+          </div>
+        </div>
+        <div class="why-item">
+          <div class="why-num">04</div>
+          <div class="why-content">
+            <div class="why-title">End-to-End Service</div>
+            <p class="why-desc">From design consultation and material selection to fabrication, delivery, and installation — we handle every step so you don't have to.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="why-right reveal">
+      <div class="cert-card">
+        <div class="cert-icon">🏭</div>
+        <div class="cert-title">ISO Quality Standards</div>
+        <p class="cert-sub">All production processes follow international quality benchmarks for consistent, premium output.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">🇦🇪</div>
+        <div class="cert-title">UAE Municipality Approved</div>
+        <p class="cert-sub">Certified to produce road, safety, and directional signs per UAE Federal Highway Authority specs.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">♻️</div>
+        <div class="cert-title">Eco-Friendly Materials</div>
+        <p class="cert-sub">We use water-based inks and recyclable substrates wherever possible to reduce environmental impact.</p>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon">⚡</div>
+        <div class="cert-title">48-Hour Rush Service</div>
+        <p class="cert-sub">Emergency production capability for last-minute events, exhibitions, and tender submissions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="reveal" style="text-align:center">
+    <span class="section-tag">How It Works</span>
+    <h2 class="section-title">Simple. Seamless. Swift.</h2>
+    <p class="section-sub" style="margin:0 auto 0">Our streamlined four-step process takes you from concept to finished product with zero stress.</p>
+  </div>
+  <div class="process-steps reveal">
+    <div class="step">
+      <div class="step-circle">01</div>
+      <div class="step-title">Consultation & Brief</div>
+      <p class="step-desc">Share your requirements, brand guidelines, quantity, and timeline. Our team advises on the best materials and methods.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">02</div>
+      <div class="step-title">Design & Proofing</div>
+      <p class="step-desc">We prepare artwork, 3D mockups, or prototypes for your approval before any production begins.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">03</div>
+      <div class="step-title">Production</div>
+      <p class="step-desc">In-house fabrication with quality checks at every stage. You receive progress updates throughout.</p>
+    </div>
+    <div class="step">
+      <div class="step-circle">04</div>
+      <div class="step-title">Delivery & Install</div>
+      <p class="step-desc">Prompt delivery across Abu Dhabi and the UAE. Professional on-site installation available for signage and displays.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="cta-text">
+    <h2>Ready to Elevate Your Brand?</h2>
+    <p>Request a free quote today — no obligation, no setup fees. Our team responds within 2 hours on business days.</p>
+  </div>
+  <div class="cta-actions">
+    <a href="tel:+971508819689" class="btn-primary">📞 Call Now</a>
+    <a href="#contact" class="btn-secondary" style="color:white">Get a Quote</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <span class="section-tag" style="color:#fb923c">Get in Touch</span>
+      <h2 class="section-title light">Let's Bring Your<br>Vision to Life</h2>
+      <div class="contact-items">
+        <div class="contact-item">
+          <div class="contact-icon-box">📞</div>
+          <div class="contact-detail">
+            <div class="contact-label">Phone / WhatsApp</div>
+            <a href="tel:+971508819689" class="contact-value">+971 50 881 9689</a>
+            <p class="contact-note">Available Sat–Thu, 8am–7pm GST</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-box">✉️</div>
+          <div class="contact-detail">
+            <div class="contact-label">Email</div>
+            <a href="mailto:professionalprinting@gmail.com" class="contact-value">professionalprinting@gmail.com</a>
+            <p class="contact-note">We respond within 2 business hours</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-box">📍</div>
+          <div class="contact-detail">
+            <div class="contact-label">Address</div>
+            <span class="contact-value" style="cursor:default">Musaffah M17, Abu Dhabi</span>
+            <p class="contact-note">United Arab Emirates</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon-box">🕐</div>
+          <div class="contact-detail">
+            <div class="contact-label">Working Hours</div>
+            <span class="contact-value" style="cursor:default">Saturday – Thursday</span>
+            <p class="contact-note">8:00 AM – 7:00 PM · Closed Fridays</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right reveal">
+      <div class="contact-form">
+        <h3 style="font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.7);margin-bottom:8px">Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name">
+          </div>
+          <div class="form-group">
+            <label>Company</label>
+            <input type="text" placeholder="Company name">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+971 XX XXX XXXX">
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="email@company.com">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Commercial Printing</option>
+            <option>Large Format Printing</option>
+            <option>Laser Cutting & Engraving</option>
+            <option>Router (CNC) Cutting</option>
+            <option>3D Signboards</option>
+            <option>Road / Safety / Directional Signs</option>
+            <option>Display Stands</option>
+            <option>Acrylic / Leather Gift Boxes</option>
+            <option>Corporate Gift Items</option>
+            <option>Vehicle Wrapping</option>
+            <option>Awards & Trophies</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Project Details</label>
+          <textarea rows="5" placeholder="Tell us about your project — quantity, size, material preferences, deadline..."></textarea>
+        </div>
+        <button class="form-submit" onclick="alert('Thank you! We will contact you shortly.')">Send Enquiry →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <div class="footer-logo-icon"></div>
+        <span class="footer-logo-text">Pro Print UAE</span>
+      </div>
+      <p class="footer-about">Abu Dhabi's trusted partner for printing, advertising, signage, and corporate gifts. Serving businesses across the UAE with precision and pride since 2008.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <div class="footer-links">
+        <a href="#services">Commercial Printing</a>
+        <a href="#services">Large Format Print</a>
+        <a href="#services">Laser Cutting</a>
+        <a href="#services">Router Cutting</a>
+        <a href="#services">Signage Systems</a>
+        <a href="#services">Corporate Gifts</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <div class="footer-links">
+        <a href="#products">Acrylic Boxes</a>
+        <a href="#products">Leather Boxes</a>
+        <a href="#products">Display Stands</a>
+        <a href="#products">Road Signs</a>
+        <a href="#products">Safety Signs</a>
+        <a href="#products">3D Signboards</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <div class="footer-links">
+        <a href="tel:+971508819689">+971 50 881 9689</a>
+        <a href="mailto:professionalprinting@gmail.com">professionalprinting@gmail.com</a>
+        <a href="#contact">Musaffah M17</a>
+        <a href="#contact">Abu Dhabi, UAE</a>
+        <a href="#contact">Sat–Thu: 8am–7pm</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 Pro Print UAE. All rights reserved. Musaffah M17, Abu Dhabi.</p>
+    <div class="footer-uae">
+      <span>🇦🇪</span>
+      <span>Proudly Made in the UAE</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => observer.observe(el));
+
+// Hero cards stagger
+document.querySelectorAll('.hero-card').forEach((card, i) => {
+  card.style.animationDelay = `${i * 0.12 + 0.3}s`;
+  card.style.opacity = '0';
+  card.style.animation = `floatUp 0.7s ${i * 0.12 + 0.3}s ease both`;
+});
+</script>
+</body>
+</html>
